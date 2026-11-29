@@ -1,3 +1,9 @@
+---
+
+name: brand
+
+description: Accountable's fonts, colors and tone. Use for any UI work.  
+---
 # Brand
 
 ## Fonts
@@ -31,10 +37,10 @@ Panels are rounded with no outline. Sea Green and Marigold are too bright for sm
 
 ## Avoid
 
-Avoid borders on one edge of panels, or single-line borders at top of page.
+Avoid borders on one edge of panels, or single-line borders at top of page.  
 Avoid over-use of gradient fills.
 
 ## Tone
 
-Plain business English. Short labels, no jargon, no exclamation marks. Money is always shown with its currency.
+Plain business English. Short labels, no jargon, no exclamation marks. Money is always shown with its currency.  
 Down-to-earth language without LLM smells like "It's not X. It's Y." and overly profound pithy statements where not needed.
