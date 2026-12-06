@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Accountable mockup 2: Midnight</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--sea:#06D6A0;--mar:#FFC145;--cor:#F78C6B;--cer:#118AB2;--ras:#EF476F;--ink:#073B4C;--mist:#CDD8DB;--bg:#F0F4F5;--muted:#587886;--sea-text:#04785C;--hair:#E3EBED}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:14px/1.45 'Instrument Sans',system-ui,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+ul{list-style:none}
+small{font-size:12px;color:var(--muted)}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.serif{font-family:'Instrument Serif',Georgia,serif}
+.ico{flex:none}
+.view{display:none}.view.on{display:block}
+.panel{background:#fff;border-radius:16px;padding:20px;box-shadow:0 1px 2px rgba(7,59,76,.05),0 8px 24px rgba(7,59,76,.05)}
+.panel h3{font-size:15px;font-weight:600;letter-spacing:-.01em}
+.panel .sub{font-size:12px;color:var(--muted);margin-top:2px}
+.btn{display:inline-flex;align-items:center;gap:6px;background:var(--sea);color:var(--ink);font-weight:600;padding:9px 16px;border-radius:10px}
+.chart .ax{font:11px 'JetBrains Mono',monospace;fill:#6F8C97}
+.chart .dl{font:600 12px 'JetBrains Mono',monospace;fill:var(--ink)}
+/* funnel */
+.funnel{display:grid;gap:8px}
+.fr{display:grid;grid-template-columns:92px 1fr 40px;align-items:center;gap:10px}
+.fl{font-weight:500;font-size:13px}
+.ft{height:32px}
+.fb{height:100%;border-radius:8px;display:flex;align-items:center;padding:0 10px;font-size:12px;font-weight:600;min-width:84px}
+.fp{font-size:11px;color:var(--muted);text-align:right}
+.funnel.center .ft{display:flex;justify-content:center}
+/* stacked bar */
+.stack{display:flex;gap:4px;height:40px}
+.stack>div{border-radius:10px;display:flex;align-items:center;padding:0 12px;font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden}
+.legend{display:flex;gap:16px;margin-top:10px;font-size:12px;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+/* lists */
+.fus li,.rec li{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:10px 0}
+.fus li+li,.rec li+li{box-shadow:0 -1px 0 var(--hair)}
+.fus b,.rec b{display:block;font-weight:500;font-size:13px}
+.chk{width:18px;height:18px;border-radius:6px;box-shadow:inset 0 0 0 2px #B9CBD1}
+.fus li.over .chk{box-shadow:inset 0 0 0 2px var(--ras)}
+.due{font-size:11px;color:var(--muted);white-space:nowrap}
+.fus li.over .due{color:#fff;background:var(--ras);padding:3px 8px;border-radius:6px}
+.ri{width:30px;height:30px;border-radius:10px;background:var(--bg);display:grid;place-items:center;font-weight:600;font-size:13px}
+.rw{font-size:11px;color:var(--muted)}
+/* board */
+.col{display:flex;flex-direction:column;min-width:0}
+.col-h{display:flex;align-items:center;gap:8px;font-size:14px}
+.col-h .n{margin-left:auto;font-size:12px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.sums{display:flex;gap:16px;font-size:12px}
+.sums small{display:block}
+.sums b{font-weight:600;font-size:12px}
+.cards{display:flex;flex-direction:column;gap:10px}
+.card{background:#fff;border-radius:12px;padding:12px 14px;box-shadow:0 1px 2px rgba(7,59,76,.06),0 4px 12px rgba(7,59,76,.05);cursor:grab}
+.card .nm{font-weight:600;font-size:14px;letter-spacing:-.005em}
+.card .org{font-size:12px;color:var(--muted)}
+.card .cr{display:flex;justify-content:space-between;align-items:baseline;margin-top:10px}
+.card .val{font-weight:600;font-size:13px}
+.card .pr{font-size:11px;color:var(--muted)}
+.card .dt{font-size:11px;margin-top:6px;color:var(--muted)}
+.card.late .dt{color:var(--ras);font-weight:600}
+.card.drag{transform:rotate(2.2deg) translateY(-4px);box-shadow:0 18px 36px rgba(7,59,76,.22);outline:2px solid var(--cer)}
+.add{display:flex;align-items:center;justify-content:center;gap:6px;color:var(--muted);font-size:13px;padding:9px;border-radius:10px;margin-top:10px}
+.add:hover{background:rgba(7,59,76,.05)}
+
+/* Mockup 2: Midnight sidebar, a hero panel with the pipeline as one bar, solid stage headers on the board */
+body{display:grid;grid-template-columns:76px 1fr;min-height:100vh}
+aside{background:var(--ink);padding:20px 12px;display:flex;flex-direction:column;align-items:center;gap:28px;position:sticky;top:0;height:100vh}
+.mark{width:42px;height:42px;border-radius:13px;background:var(--sea);display:grid;place-items:center;color:var(--ink)}
+nav{display:flex;flex-direction:column;gap:6px;width:100%}
+nav a{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 0;border-radius:12px;color:var(--mist);font-size:10.5px;font-weight:500;opacity:.75}
+nav a.on{background:rgba(205,216,219,.14);opacity:1;color:#fff}
+nav a:hover:not(.on){opacity:1}
+main{padding:28px 36px 36px;min-width:0}
+.head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:20px}
+.head h1{font-size:30px;font-weight:700;letter-spacing:-.03em}
+.head p{color:var(--muted)}
+.hero{background:var(--ink);color:var(--mist);border-radius:20px;padding:26px 28px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.5fr);gap:40px;margin-bottom:16px}
+.hero small{color:#8FB0BB}
+.hero .big{font-size:44px;font-weight:600;letter-spacing:-.04em;color:var(--sea);margin:4px 0 14px;line-height:1.05}
+.hero .trio{display:flex;gap:28px}
+.hero .trio b{display:block;font-size:18px;font-weight:600;color:#fff;margin-top:2px}
+.hero h3{color:#fff;font-size:15px;font-weight:600;margin-bottom:2px}
+.hero .stack{height:56px;margin-top:14px}
+.hero .stack>div{border-radius:12px;font-size:13px}
+.hero .legend{color:#8FB0BB;margin-top:12px}
+.hero .note{font-size:12px;color:#8FB0BB;margin-top:16px}
+.g{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;margin-bottom:16px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.duo h4{font-size:13px;font-weight:600;margin-bottom:4px;display:flex;align-items:center;gap:8px}
+.duo h4 i{width:10px;height:10px;border-radius:3px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+/* pipeline */
+.board{display:grid;grid-template-columns:repeat(6,minmax(188px,1fr));gap:14px;align-items:start}
+.col{background:#fff;border-radius:16px;box-shadow:0 1px 2px rgba(7,59,76,.05),0 8px 24px rgba(7,59,76,.05);overflow:hidden}
+.col-h{background:var(--c);color:var(--t);padding:12px 14px;font-weight:600}
+.col-h .dot{display:none}
+.col-h .n{background:rgba(255,255,255,.28);padding:1px 8px;border-radius:99px;font-weight:600}
+.sums{padding:12px 14px 4px;display:flex;justify-content:space-between}
+.sums small{margin-bottom:1px}
+.sums b{font-size:13px}
+.cards{padding:8px 12px 4px;background:#fff}
+.card{background:var(--bg);box-shadow:none}
+.card.drag{background:#fff}
+.add{margin:2px 12px 12px}
+.board-top{display:grid;grid-template-columns:auto 1fr;gap:36px;align-items:center;margin-bottom:16px;background:var(--ink);color:var(--mist);border-radius:20px;padding:20px 28px}
+.board-top .big{font-size:30px;font-weight:600;letter-spacing:-.03em;color:var(--sea)}
+.board-top small{color:#8FB0BB}
+.board-top .stack{height:44px}
+.board-top .legend{color:#8FB0BB;margin-top:8px}
+.bt-n{display:flex;gap:32px}
+.bt-n b{display:block;color:#fff;font-size:18px;font-weight:600}
+</style></head>
+<body>
+<aside>
+  <div class="mark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18 10 11l4 4 6-8"/></svg></div>
+  <nav data-nav></nav>
+</aside>
+<main>
+  <section class="view" id="dashboard">
+    <div class="head"><div><h1>Dashboard</h1><p id="d1"></p></div><button class="btn"><span id="p1"></span> New deal</button></div>
+    <div class="hero">
+      <div>
+        <small>Expected revenue</small>
+        <div class="big mono" id="hexp"></div>
+        <div class="trio"><div><small>Open pipeline</small><b class="mono" id="hopen"></b></div><div><small>Won this month</small><b class="mono" id="hwon"></b></div><div><small>Overdue follow-ups</small><b class="mono" style="color:#FF7B98">3</b></div></div>
+      </div>
+      <div>
+        <h3>Open pipeline by stage</h3><small>Value of open deals, New to Negotiation</small>
+        <div id="stack"></div>
+        <div class="note">Expected revenue is each deal's value times its probability of close.</div>
+      </div>
+    </div>
+    <div class="g">
+      <div class="panel"><div class="duo">
+        <div><h4><i style="background:var(--cer)"></i>Revenue won</h4><small>Per month, last 12 months</small><div id="line"></div></div>
+        <div><h4><i style="background:var(--sea)"></i>Deals won</h4><small>Per month, last 12 months</small><div id="bars"></div></div>
+      </div></div>
+      <div class="panel"><h3>Sales funnel</h3><div class="sub" style="margin-bottom:14px">Value that reaches each stage</div><div id="fun"></div></div>
+    </div>
+    <div class="g2">
+      <div class="panel"><h3>Follow-ups</h3><div class="sub">Overdue first</div><div id="fus"></div></div>
+      <div class="panel"><h3>Recent activity</h3><div class="sub">Across all deals and contacts</div><div id="rec"></div></div>
+    </div>
+  </section>
+  <section class="view" id="pipeline">
+    <div class="head"><div><h1>Pipeline</h1><p>Drag a deal to change its stage.</p></div><button class="btn"><span id="p2"></span> New deal</button></div>
+    <div class="board-top"><div class="bt-n"><div><small>Open value</small><div class="big mono" id="bv"></div></div><div><small>Expected revenue</small><div class="big mono" id="be"></div></div></div><div><div id="stack2"></div></div></div>
+    <div class="board" id="board"></div>
+  </section>
+</main>
+<script>
+/* Sample data and render helpers shared by the three mockups. All names are made up. */
+const TODAY = new Date('2026-12-06T12:00:00');
+const STAGES = [
+  { k: 'New',         p: 10,  c: '#06D6A0', t: '#073B4C' },
+  { k: 'Qualified',   p: 25,  c: '#FFC145', t: '#073B4C' },
+  { k: 'Proposal',    p: 50,  c: '#F78C6B', t: '#073B4C' },
+  { k: 'Negotiation', p: 75,  c: '#118AB2', t: '#FFFFFF' },
+  { k: 'Won',         p: 100, c: '#073B4C', t: '#CDD8DB' },
+  { k: 'Lost',        p: 0,   c: '#EF476F', t: '#FFFFFF' }
+];
+const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const REV_K  = [18,31,22,47,36,52,29,41,63,48,37,45];
+const WON_N  = [1,2,1,3,2,3,2,2,4,3,2,1];
+// name, organization, value, stage index, close date, lost reason
+const DEALS = [
+  ['Website redesign','Brightwave Studio',18000,0,'2027-01-20'],
+  ['Pilot licence','Northfield Logistics',9500,0,'2026-12-02'],
+  ['Annual support','Kestrel Foods',24000,0,'2027-02-10'],
+  ['Fleet tracking','Northfield Logistics',42000,1,'2027-01-15'],
+  ['Clinic scheduling','Harbor Health',31000,1,'2026-11-28'],
+  ['Training package','Brightwave Studio',12500,1,'2027-02-01'],
+  ['Platform upgrade','Kestrel Foods',68000,2,'2026-12-18'],
+  ['Data migration','Alder & Finch Law',27000,2,'2027-01-08'],
+  ['Site licences','Greenline Energy',54000,2,'2026-12-30'],
+  ['Multi-year renewal','Harbor Health',96000,3,'2026-12-14'],
+  ['Solar monitoring','Greenline Energy',73000,3,'2026-12-09'],
+  ['Compliance suite','Alder & Finch Law',38000,3,'2026-12-04'],
+  ['Retail rollout','Pinecrest Retail',45000,4,'2026-12-03'],
+  ['Audit tool','Alder & Finch Law',22000,4,'2026-11-19'],
+  ['Support plan','Kestrel Foods',15000,4,'2026-11-05'],
+  ['Pilot expansion','Brightwave Studio',20000,5,'2026-11-12','Price'],
+  ['Trial extension','Pinecrest Retail',8000,5,'2026-10-22','No budget']
+].map(d => ({ name:d[0], org:d[1], val:d[2], st:d[3], date:d[4], reason:d[5],
+  prob:STAGES[d[3]].p,
+  late: d[3] < 4 && new Date(d[4] + 'T12:00:00') < TODAY }));
+
+const usd = n => 'US$' + Math.round(n).toLocaleString('en-US');
+const usdShort = n => n >= 1e6 ? 'US$' + (n/1e6).toFixed(1) + 'M' : 'US$' + Math.round(n/1e3) + 'K';
+const dshort = s => { const d = new Date(s + 'T12:00:00'); return MONTHS[d.getMonth()] + ' ' + d.getDate(); };
+const open = DEALS.filter(d => d.st < 4);
+const OPEN_VAL = open.reduce((a, d) => a + d.val, 0);
+const EXPECTED = open.reduce((a, d) => a + d.val * d.prob / 100, 0);
+const byStage = i => DEALS.filter(d => d.st === i);
+const sumVal = a => a.reduce((s, d) => s + d.val, 0);
+const sumExp = a => a.reduce((s, d) => s + d.val * d.prob / 100, 0);
+const REACH = [0,1,2,3,4].map(i => sumVal(DEALS.filter(d => d.st >= i && d.st < 5)));
+const LATE_N = open.filter(d => d.late).length;
+
+const FOLLOWUPS = [
+  { t:'Send revised quote', w:'Compliance suite', due:'Dec 3', over:true },
+  { t:'Call back about contract terms', w:'Clinic scheduling', due:'Dec 1', over:true },
+  { t:'Confirm pilot start date', w:'Pilot licence', due:'Dec 4', over:true },
+  { t:'Share security questionnaire', w:'Solar monitoring', due:'Dec 8' },
+  { t:'Book demo with finance team', w:'Platform upgrade', due:'Dec 10' },
+  { t:'Check in after proposal', w:'Site licences', due:'Dec 12' }
+];
+const RECENT = [
+  { i:'→', t:'Moved from Proposal to Negotiation', w:'Solar monitoring', when:'Today' },
+  { i:'W', t:'Moved from Negotiation to Won', w:'Retail rollout', when:'Dec 3' },
+  { i:'C', t:'Call: agreed scope for phase one', w:'Multi-year renewal', when:'Dec 3' },
+  { i:'E', t:'Email: sent updated pricing', w:'Platform upgrade', when:'Dec 2' },
+  { i:'N', t:'Note: legal review is under way', w:'Compliance suite', when:'Dec 1' }
+];
+
+const ICONS = {
+  dashboard:'<rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/>',
+  pipeline:'<path d="M6 5v11M12 5v14M18 5v6"/>',
+  deals:'<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>',
+  contacts:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>',
+  organizations:'<path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2M10 6h4M10 10h4M10 14h4M10 18h4"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  search:'<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>'
+};
+const ico = (n, s = 18) => `<svg class="ico" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[n]}</svg>`;
+
+function nav(el) {
+  const items = [['dashboard','Dashboard'],['pipeline','Pipeline'],['deals','Deals'],['contacts','Contacts'],['organizations','Organizations']];
+  const cur = (location.hash || '#dashboard').slice(1);
+  el.innerHTML = items.map(([k, l]) =>
+    `<a href="${k === 'dashboard' || k === 'pipeline' ? '#' + k : '#' + cur}" class="${k === cur ? 'on' : ''}">${ico(k)}<span>${l}</span></a>`).join('');
+}
+function views() {
+  const cur = (location.hash || '#dashboard').slice(1);
+  document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === cur));
+  document.querySelectorAll('[data-nav]').forEach(nav);
+}
+addEventListener('hashchange', views);
+
+function axisCfg(max) {
+  const s = [5,10,20,25,50,100].find(x => max / x <= 4);
+  return { s, top: Math.ceil(max / s) * s };
+}
+function chart(type, vals, o) {
+  const w = o.w || 560, h = o.h || 220, l = o.axis === false ? 8 : 52, r = 12, t = 16, b = 26;
+  const { s, top } = axisCfg(Math.max(...vals));
+  const iw = w - l - r, ih = h - t - b, n = vals.length;
+  const x = i => l + iw * (i + .5) / n, y = v => t + ih - ih * v / top;
+  let g = '';
+  if (o.axis !== false) for (let v = 0; v <= top; v += s)
+    g += `<line x1="${l}" x2="${w - r}" y1="${y(v)}" y2="${y(v)}" stroke="#E3EBED"/><text x="${l - 8}" y="${y(v) + 4}" text-anchor="end" class="ax">${o.fmt(v)}</text>`;
+  const labels = MONTHS.map((m, i) => `<text x="${x(i)}" y="${h - 7}" text-anchor="middle" class="ax">${m}</text>`).join('');
+  let marks = '';
+  const c = o.color;
+  if (type === 'line') {
+    const pts = vals.map((v, i) => `${x(i)},${y(v)}`);
+    if (o.area) marks += `<path d="M${x(0)},${y(0)} L${pts.join(' L')} L${x(n-1)},${y(0)}Z" fill="${c}" opacity=".12"/>`;
+    marks += `<polyline points="${pts.join(' ')}" fill="none" stroke="${c}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`;
+    marks += vals.map((v, i) => `<circle cx="${x(i)}" cy="${y(v)}" r="${i === n - 1 ? 5.5 : 3.5}" fill="#fff" stroke="${c}" stroke-width="2.5"/>`).join('');
+  } else {
+    const bw = iw / n * (o.bw || .56);
+    marks += vals.map((v, i) => `<rect x="${x(i) - bw / 2}" y="${y(v)}" width="${bw}" height="${Math.max(0, y(0) - y(v))}" rx="${o.rx ?? 5}" fill="${c}" opacity="${i === n - 1 ? 1 : (o.fade ?? .85)}"/>`).join('');
+  }
+  const last = vals[n - 1];
+  const lab = `<text x="${x(n - 1)}" y="${y(last) - 12}" text-anchor="${o.lastAnchor || 'end'}" class="dl">${o.fmt(last)}</text>`;
+  return `<svg viewBox="0 0 ${w} ${h}" width="100%" role="img" aria-label="${o.label}" class="chart">${g}${labels}${marks}${o.noLabel ? '' : lab}</svg>`;
+}
+const fmtMoney = v => v ? 'US$' + v + 'K' : '0';
+const fmtNum = v => String(v);
+const lineChart = (o = {}) => chart('line', REV_K, { color:'#118AB2', fmt:fmtMoney, label:'Revenue won per month, last 12 months', ...o });
+const barChart  = (o = {}) => chart('bars', WON_N, { color:'#06D6A0', fmt:fmtNum, label:'Deals won per month, last 12 months', ...o });
+
+function spark(vals, color, w = 120, h = 36) {
+  const max = Math.max(...vals), n = vals.length;
+  const pts = vals.map((v, i) => `${2 + (w - 4) * i / (n - 1)},${h - 4 - (h - 8) * v / max}`).join(' ');
+  return `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="${color}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
+}
+
+function funnel(mode) {
+  const max = REACH[0];
+  return `<div class="funnel ${mode || ''}">` + REACH.map((v, i) => {
+    const s = STAGES[i], pct = v / max * 100, prev = i ? Math.round(v / REACH[i - 1] * 100) : 100;
+    return `<div class="fr"><div class="fl"><span>${s.k}</span></div><div class="ft"><div class="fb" style="width:${pct}%;background:${s.c};color:${s.t}"><span class="mono">${usdShort(v)}</span></div></div><div class="fp mono">${i ? prev + '%' : ''}</div></div>`;
+  }).join('') + '</div>';
+}
+function stackbar() {
+  const parts = [0,1,2,3].map(i => ({ s: STAGES[i], v: sumVal(byStage(i)) }));
+  return `<div class="stack">${parts.map(p => `<div style="flex:${p.v};background:${p.s.c};color:${p.s.t}" title="${p.s.k}"><span class="mono">${usdShort(p.v)}</span></div>`).join('')}</div>
+  <div class="legend">${parts.map(p => `<span><i style="background:${p.s.c}"></i>${p.s.k}</span>`).join('')}</div>`;
+}
+function followups(list) {
+  return '<ul class="fus">' + (list || FOLLOWUPS).map(f =>
+    `<li class="${f.over ? 'over' : ''}"><span class="chk"></span><div><b>${f.t}</b><small>${f.w}</small></div><span class="due mono">${f.over ? 'Overdue · ' : ''}${f.due}</span></li>`).join('') + '</ul>';
+}
+function recent() {
+  return '<ul class="rec">' + RECENT.map(r =>
+    `<li><span class="ri">${r.i}</span><div><b>${r.t}</b><small>${r.w}</small></div><span class="mono rw">${r.when}</span></li>`).join('') + '</ul>';
+}
+function card(d, drag) {
+  const s = STAGES[d.st];
+  const dt = d.st === 4 ? 'Closed ' + dshort(d.date) : d.st === 5 ? 'Lost: ' + d.reason : (d.late ? 'Late · ' : 'Closes ') + dshort(d.date);
+  return `<article class="card ${d.late ? 'late' : ''} ${drag ? 'drag' : ''}" style="--c:${s.c};--t:${s.t}">
+    <div class="nm">${d.name}</div><div class="org">${d.org}</div>
+    <div class="cr"><span class="val mono">${usd(d.val)}</span><span class="pr mono">${d.prob}%</span></div>
+    <div class="dt mono">${dt}</div></article>`;
+}
+function board(opts = {}) {
+  return STAGES.map((s, i) => {
+    const ds = byStage(i), isOpen = i < 4;
+    const sums = isOpen
+      ? `<div><small>Value</small><b class="mono">${usd(sumVal(ds))}</b></div><div><small>Expected</small><b class="mono">${usd(sumExp(ds))}</b></div>`
+      : `<div><small>Total</small><b class="mono">${usd(sumVal(ds))}</b></div>`;
+    return `<section class="col" style="--c:${s.c};--t:${s.t}"><header class="col-h"><i class="dot"></i><b>${s.k}</b><span class="n mono">${ds.length}</span></header>
+      <div class="sums">${sums}</div>
+      <div class="cards">${ds.map((d, j) => card(d, opts.drag && d.name === opts.drag)).join('')}</div>
+      ${isOpen ? `<button class="add">${ico('plus', 14)} Add deal</button>` : ''}</section>`;
+  }).join('');
+}
+const todayLong = 'Sunday, 6 December 2026';
+
+document.getElementById('d1').textContent = todayLong;
+document.getElementById('p1').innerHTML = ico('plus', 16);
+document.getElementById('p2').innerHTML = ico('plus', 16);
+document.getElementById('hexp').textContent = usd(EXPECTED);
+document.getElementById('hopen').textContent = usd(OPEN_VAL);
+document.getElementById('hwon').textContent = usd(45000);
+document.getElementById('bv').textContent = usd(OPEN_VAL);
+document.getElementById('be').textContent = usd(EXPECTED);
+document.getElementById('stack').innerHTML = stackbar();
+document.getElementById('stack2').innerHTML = stackbar();
+document.getElementById('line').innerHTML = lineChart({ w: 400, h: 200, area: false });
+document.getElementById('bars').innerHTML = barChart({ w: 400, h: 200, rx: 6 });
+document.getElementById('fun').innerHTML = funnel('center');
+document.getElementById('fus').innerHTML = followups();
+document.getElementById('rec').innerHTML = recent();
+document.getElementById('board').innerHTML = board({ drag: 'Platform upgrade' });
+views();
+</script>
+</body></html>

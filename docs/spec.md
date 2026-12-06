@@ -136,12 +136,14 @@ Errors return a status code and a plain message the UI can show, for example "A 
 
 ### Screens
 
-A fixed left sidebar holds the product name, and links to Dashboard, Pipeline, Deals, Contacts and Organizations. The content area has a page title, a primary action, and white rounded panels on the Sea Mist-tinted page background `#F0F4F5`.
+The layout follows mockup 2, "Midnight", in `docs/mockups/` (`mockup-2-midnight.html` and its two screenshots). The other two mockups were rejected.
 
-- **Dashboard.** A row of four figure tiles: open pipeline, expected revenue, won this month, follow-ups overdue. Below, a line chart of revenue won per month and a bar chart of deals won per month, side by side. Below that, the funnel and a panel with follow-ups (overdue first) next to recent activity.
+A narrow Midnight rail on the left holds the logo mark and icon links, each with a small label, to Dashboard, Pipeline, Deals, Contacts and Organizations. The content area has a page title, a Sea Green "New deal" button, and white rounded panels on the page background `#F0F4F5`.
+
+- **Dashboard.** A Midnight hero panel on top. On its left is expected revenue in large Sea Green type, with open pipeline, won this month and overdue follow-ups under it. On its right is the open pipeline as one stacked bar, one segment per open stage with its value. Below, one white panel holds the revenue line chart and the deals bar chart side by side, with the sales funnel (centred bars, step percentages) in a panel next to it. At the bottom, follow-ups (overdue first) sit next to recent activity.
 - **Tables (Organizations, Contacts, Deals).** Search box on top left, add button on top right. Contacts has status filter chips. Sort arrows appear on column headings. Row actions are edit and delete icons. Clicking a row opens its record page. Add and edit use a slide-in panel. Late deals show the close date in Raspberry with a "Late" label.
 - **Record pages.** A header panel with the main fields and edit and delete, a panel of linked records, and a timeline panel with a "Log activity" button. Timeline entries show an icon per type, the date, the description and any follow-up with a "Mark done" action.
-- **Pipeline.** Six columns, scrolling sideways if needed. Each column header shows the stage name, the number of deals, total value and expected revenue. The board header shows the totals for open deals. Cards show deal name, organization, value, probability and close date. Each column ends with an "Add deal" button. Won and Lost columns are included, but only open columns count in the board totals.
+- **Pipeline.** A Midnight strip on top shows the open value and expected revenue of the board, with the open pipeline as a stacked bar. Below it are six white columns, scrolling sideways if needed. Each column has a solid header in its stage color with the stage name and deal count, then its total value and expected revenue (Won and Lost show a total only). Cards sit on a light grey fill and show deal name, organization, value, probability and close date. Each open column ends with an "Add deal" button. Won and Lost columns are included, but only open columns count in the board totals.
 - **Dialogs.** The delete confirmation names the record and lists counts. The lost reason prompt is a small dialog with the five reasons.
 
 ### Visual design
